@@ -69,7 +69,7 @@ export default function SeatPicker() {
             {selectedSeats.length} SEATS SELECTED
           </div>
           <div className="font-display font-bold text-4xl text-white mb-2">
-            ${totalPrice.toFixed(2)}
+            ₹{totalPrice.toFixed(2)}
           </div>
           <div className="text-xs text-[#1e88e5] font-medium min-h-[20px]">
             {selectedSeats.join(", ")}
