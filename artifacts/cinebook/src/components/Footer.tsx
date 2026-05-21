@@ -2,13 +2,22 @@ import { Link } from "wouter";
 
 export default function Footer() {
   return (
-    <footer className="bg-black text-white py-12 mt-20">
-      <div className="max-w-7xl mx-auto px-4 flex flex-col items-center justify-center gap-6">
-        <div className="font-display font-bold text-2xl tracking-tighter">CINEBOOK</div>
-        <div className="flex gap-6 text-[10px] uppercase tracking-widest text-gray-500">
-          <Link href="/" className="hover:text-white transition-colors">ABOUT</Link>
-          <Link href="/" className="hover:text-white transition-colors">TERMS</Link>
-          <Link href="/" className="hover:text-white transition-colors">PRIVACY</Link>
+    <footer className="bg-[#080808] text-gray-500 py-12 border-t border-white/5 mt-auto">
+      <div className="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div className="flex items-center gap-1 font-display font-bold text-xl tracking-tighter text-white">
+          CINEBOOK
+          <div className="w-1 h-1 rounded-full bg-[#1565c0]"></div>
+        </div>
+        
+        <div className="flex flex-wrap justify-center gap-6 text-xs font-medium uppercase tracking-wider">
+          <Link href="/" className="hover:text-white transition-colors">Terms of Use</Link>
+          <Link href="/" className="hover:text-white transition-colors">Privacy Policy</Link>
+          <Link href="/" className="hover:text-white transition-colors">FAQ</Link>
+          <Link href="/" className="hover:text-white transition-colors">Support</Link>
+        </div>
+
+        <div className="text-xs">
+          © 2026 CineBook Inc.
         </div>
       </div>
     </footer>

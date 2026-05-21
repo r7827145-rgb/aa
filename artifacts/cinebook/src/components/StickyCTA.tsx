@@ -12,21 +12,23 @@ export default function StickyCTA({ show, text, onClick, disabled = false }: Sti
     <AnimatePresence>
       {show && (
         <motion.div
-          initial={{ y: 100 }}
+          initial={{ y: "100%" }}
           animate={{ y: 0 }}
-          exit={{ y: 100 }}
-          className="fixed bottom-0 left-0 right-0 z-50 p-4 pb-safe-area bg-gradient-to-t from-white via-white to-transparent pt-12"
+          exit={{ y: "100%" }}
+          transition={{ type: "spring", damping: 25, stiffness: 300 }}
+          className="fixed bottom-0 left-0 right-0 z-40 pb-safe-area"
         >
-          <div className="max-w-md mx-auto">
-            <button
-              onClick={onClick}
-              disabled={disabled}
-              className="w-full bg-brand-orange text-white font-display font-bold uppercase tracking-widest py-4 flex items-center justify-center gap-2 hover:bg-orange-600 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-              data-testid="button-sticky-cta"
-            >
-              {text}
-            </button>
-          </div>
+          {/* Dark overlay above button */}
+          <div className="h-12 bg-gradient-to-t from-[#0f0f0f] to-transparent w-full absolute -top-12 pointer-events-none" />
+          
+          <button
+            onClick={onClick}
+            disabled={disabled}
+            className="w-full bg-gradient-to-r from-[#1565c0] to-[#1e88e5] text-white font-display font-bold uppercase tracking-widest py-5 flex items-center justify-center hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_-4px_20px_rgba(21,101,192,0.3)]"
+            data-testid="button-sticky-cta"
+          >
+            {text}
+          </button>
         </motion.div>
       )}
     </AnimatePresence>

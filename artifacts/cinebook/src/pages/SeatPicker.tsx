@@ -36,19 +36,19 @@ export default function SeatPicker() {
   const totalPrice = selectedSeats.length * selectedShowtime.price;
 
   return (
-    <div className="min-h-[100dvh] flex flex-col bg-white">
+    <div className="min-h-[100dvh] flex flex-col bg-[#0f0f0f]">
       <Navbar />
 
       {/* Info Strip */}
-      <div className="bg-black text-white px-4 py-4 flex items-center justify-between sticky top-16 z-30">
-        <div className="flex items-center gap-4">
-          <Link href={`/movies/${selectedMovie.id}`} className="text-gray-400 hover:text-white transition-colors">
+      <div className="bg-[#16213e] text-white px-4 py-4 flex items-center justify-between sticky top-16 z-30 border-b border-white/5">
+        <div className="flex items-center gap-4 max-w-7xl mx-auto w-full">
+          <Link href={`/movies/${selectedMovie.id}`} className="text-gray-400 hover:text-white transition-colors w-10 h-10 flex items-center justify-center rounded-full hover:bg-white/10">
             <ArrowLeft className="w-5 h-5" />
           </Link>
           <div>
-            <div className="font-display font-bold uppercase tracking-tight">{selectedMovie.title}</div>
-            <div className="text-[10px] uppercase tracking-widest text-brand-orange mt-1">
-              {selectedShowtime.format} · {selectedShowtime.time} · {selectedShowtime.hallName}
+            <div className="font-display font-bold text-lg tracking-tight leading-tight">{selectedMovie.title}</div>
+            <div className="text-xs text-[#42a5f5] font-medium mt-0.5">
+              {selectedShowtime.format} • {selectedShowtime.time} • {selectedShowtime.hallName}
             </div>
           </div>
         </div>
@@ -64,14 +64,14 @@ export default function SeatPicker() {
         </div>
 
         {/* Summary Strip */}
-        <div className="mt-8 border-t border-brand-gray-200 pt-6 pb-24 text-center">
-          <div className="text-sm font-bold uppercase tracking-widest text-gray-500 mb-2">
+        <div className="mt-auto border-t border-white/10 pt-6 pb-24 text-center max-w-md mx-auto w-full">
+          <div className="text-sm font-semibold text-gray-400 mb-1">
             {selectedSeats.length} SEATS SELECTED
           </div>
-          <div className="font-display font-bold text-3xl">
+          <div className="font-display font-bold text-4xl text-white mb-2">
             ${totalPrice.toFixed(2)}
           </div>
-          <div className="text-[10px] uppercase tracking-widest text-gray-400 mt-2 max-w-sm mx-auto">
+          <div className="text-xs text-[#1e88e5] font-medium min-h-[20px]">
             {selectedSeats.join(", ")}
           </div>
         </div>
@@ -80,7 +80,7 @@ export default function SeatPicker() {
       <StickyCTA 
         show={true}
         disabled={selectedSeats.length === 0}
-        text="PROCEED TO CHECKOUT →" 
+        text="CONTINUE" 
         onClick={handleProceed} 
       />
     </div>

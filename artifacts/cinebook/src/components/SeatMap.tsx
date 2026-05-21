@@ -15,17 +15,17 @@ export default function SeatMap({ selectedSeats, onToggle, rows = 8, cols = 12, 
   return (
     <div className="w-full flex flex-col items-center">
       {/* Screen Indicator */}
-      <div className="w-full max-w-[80%] mx-auto mb-12">
-        <div className="h-1 bg-gray-200 w-full rounded-[50%] mb-2 opacity-50"></div>
-        <div className="text-[10px] uppercase tracking-[0.2em] text-center text-gray-400 font-bold">SCREEN</div>
+      <div className="w-full max-w-[80%] mx-auto mb-16 relative perspective-[800px]">
+        <div className="h-1 bg-gradient-to-r from-transparent via-white/50 to-transparent w-full rounded-[50%] mb-4 drop-shadow-[0_0_8px_rgba(255,255,255,0.5)] transform -rotate-x-12"></div>
+        <div className="text-xs tracking-[0.3em] text-center text-gray-500 font-bold">SCREEN</div>
       </div>
 
-      <div className="overflow-x-auto w-full pb-4">
-        <div className="min-w-max mx-auto flex flex-col gap-3 px-4">
+      <div className="overflow-x-auto w-full pb-4 carousel-scroll">
+        <div className="min-w-max mx-auto flex flex-col gap-3 md:gap-4 px-4">
           {rowLabels.slice(0, rows).map((row) => (
-            <div key={row} className="flex items-center gap-3">
-              <div className="w-4 text-[10px] font-bold text-gray-400">{row}</div>
-              <div className="flex gap-2">
+            <div key={row} className="flex items-center gap-4 md:gap-6">
+              <div className="w-4 text-xs font-bold text-gray-500">{row}</div>
+              <div className="flex gap-2 md:gap-3">
                 {Array.from({ length: cols }).map((_, i) => {
                   const id = `${row}${i + 1}`;
                   const isBooked = bookedSeats.includes(id);
@@ -34,7 +34,7 @@ export default function SeatMap({ selectedSeats, onToggle, rows = 8, cols = 12, 
                   // Create aisles
                   if (i === 2 || i === 9) {
                     return (
-                      <div key={id} className="flex gap-2 ml-4">
+                      <div key={id} className="flex gap-2 md:gap-3 ml-6 md:ml-8">
                         <Seat 
                           id={id} 
                           isBooked={isBooked} 
@@ -56,27 +56,25 @@ export default function SeatMap({ selectedSeats, onToggle, rows = 8, cols = 12, 
                   );
                 })}
               </div>
-              <div className="w-4 text-[10px] font-bold text-gray-400 text-right">{row}</div>
+              <div className="w-4 text-xs font-bold text-gray-500 text-right">{row}</div>
             </div>
           ))}
         </div>
       </div>
 
       {/* Legend */}
-      <div className="flex gap-6 mt-8 text-[10px] uppercase tracking-widest text-gray-500">
+      <div className="flex gap-8 mt-12 text-xs font-medium text-gray-400">
         <div className="flex items-center gap-2">
-          <div className="w-3 h-3 rounded-full border border-gray-300"></div>
-          <span>AVAILABLE</span>
+          <div className="w-4 h-4 rounded border border-gray-600 bg-[#252542]"></div>
+          <span>Available</span>
         </div>
         <div className="flex items-center gap-2">
-          <div className="w-3 h-3 rounded-full bg-brand-orange flex items-center justify-center">
-            <div className="w-1 h-1 bg-white rounded-full"></div>
-          </div>
-          <span>SELECTED</span>
+          <div className="w-4 h-4 rounded bg-[#1565c0] shadow-[0_0_10px_rgba(21,101,192,0.6)]"></div>
+          <span>Selected</span>
         </div>
         <div className="flex items-center gap-2">
-          <div className="w-3 h-3 rounded-full bg-gray-300"></div>
-          <span>BOOKED</span>
+          <div className="w-4 h-4 rounded bg-[#1a1a1a] border border-[#2a2a2a]"></div>
+          <span>Booked</span>
         </div>
       </div>
     </div>
@@ -86,18 +84,27 @@ export default function SeatMap({ selectedSeats, onToggle, rows = 8, cols = 12, 
 function Seat({ id, isBooked, isSelected, onToggle }: { id: string, isBooked: boolean, isSelected: boolean, onToggle: () => void }) {
   return (
     <motion.button
-      whileTap={!isBooked ? { scale: 0.8 } : undefined}
+      whileTap={!isBooked ? { scale: 0.85 } : undefined}
       onClick={!isBooked ? onToggle : undefined}
       disabled={isBooked}
       className={clsx(
-        "w-8 h-8 rounded-full flex items-center justify-center transition-colors",
-        isBooked && "bg-gray-300 cursor-not-allowed",
-        isSelected && "bg-brand-orange",
-        !isBooked && !isSelected && "border border-gray-300 hover:border-black bg-white"
+        "w-8 h-8 md:w-10 md:h-10 rounded-t-lg rounded-b-sm flex items-center justify-center transition-colors relative overflow-hidden",
+        isBooked && "bg-[#1a1a1a] border border-[#2a2a2a] cursor-not-allowed",
+        isSelected && "bg-[#1565c0] border border-[#1e88e5] shadow-[0_0_15px_rgba(21,101,192,0.5)]",
+        !isBooked && !isSelected && "bg-[#252542] border border-gray-600 hover:border-[#1e88e5] hover:bg-[#2a2a4a]"
       )}
       data-testid={`button-seat-${id}`}
     >
-      {isSelected && <div className="w-1.5 h-1.5 bg-white rounded-full"></div>}
+      <svg className="w-full h-full opacity-80" viewBox="0 0 24 24">
+        <path 
+          d="M4 18v3h16v-3H4zM6 4v11h12V4H6z" 
+          className={clsx(
+            isBooked && "seat-booked",
+            isSelected && "seat-selected",
+            !isBooked && !isSelected && "seat-available"
+          )}
+        />
+      </svg>
     </motion.button>
   );
 }

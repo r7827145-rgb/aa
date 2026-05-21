@@ -1,58 +1,68 @@
 import { Link } from "wouter";
 import { motion } from "framer-motion";
 import { Movie } from "../data/movies";
+import { Star } from "lucide-react";
+import { clsx } from "clsx";
 
 interface MovieCardProps {
   movie: Movie;
   showPrice?: boolean;
+  variant?: "portrait" | "landscape";
 }
 
-export default function MovieCard({ movie, showPrice = true }: MovieCardProps) {
+export default function MovieCard({ movie, showPrice = true, variant = "portrait" }: MovieCardProps) {
+  const isLandscape = variant === "landscape";
+
   return (
     <Link href={`/movies/${movie.id}`} data-testid={`link-movie-${movie.id}`}>
       <motion.div 
-        className="group cursor-pointer flex flex-col gap-3"
-        whileHover={{ scale: 1.02 }}
-        transition={{ type: "spring", stiffness: 400, damping: 30 }}
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-50px" }}
+        className="group cursor-pointer flex flex-col relative movie-card-hs rounded-lg bg-[#1a1a2e]"
       >
-        <div className="relative aspect-[2/3] overflow-hidden bg-gray-100 border border-brand-gray-200">
+        <div className={clsx(
+          "relative overflow-hidden rounded-lg",
+          isLandscape ? "aspect-video" : "aspect-[2/3]"
+        )}>
           <img 
-            src={movie.posterUrl} 
+            src={isLandscape ? movie.backdropUrl : movie.posterUrl} 
             alt={movie.title} 
             className="w-full h-full object-cover"
             loading="lazy"
           />
-          {/* Hover overlay button */}
-          <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-            <div className="bg-brand-orange text-white px-6 py-3 font-display uppercase font-bold tracking-widest text-sm" data-testid={`button-book-${movie.id}`}>
-              BOOK
-            </div>
-          </div>
-        </div>
-        
-        <div className="flex flex-col gap-1">
-          <div className="flex justify-between items-start gap-2">
-            <h3 className="font-display font-bold leading-tight truncate">{movie.title}</h3>
-            {showPrice && (
-              <span className="text-xs font-semibold text-brand-orange whitespace-nowrap">
-                FROM ${Math.min(...movie.showtimes.map(s => s.price))}
-              </span>
-            )}
-            {!showPrice && (
-              <span className="text-[10px] font-bold tracking-widest bg-gray-100 px-2 py-1 uppercase text-gray-500 whitespace-nowrap">
-                SOON
-              </span>
-            )}
-          </div>
           
-          <div className="flex items-center gap-2 text-[10px] uppercase tracking-widest text-gray-500">
-            <span>{movie.genre[0]}</span>
-            <span>·</span>
-            <span>{movie.duration}M</span>
+          {/* Score Badge */}
+          <div className="absolute top-2 right-2 bg-black/60 backdrop-blur-md px-2 py-1 rounded flex items-center gap-1">
+            <Star className="w-3 h-3 text-[#ffc107] fill-current" />
+            <span className="text-[11px] font-bold text-white">{(movie.score / 10).toFixed(1)}</span>
           </div>
 
-          <div className="w-full h-1 bg-gray-100 mt-1">
-            <div className="h-full bg-brand-orange" style={{ width: `${movie.score}%` }} />
+          {/* Hover Overlay */}
+          <div className="absolute inset-0 bg-gradient-to-t from-[#1565c0]/90 via-[#1565c0]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4">
+            <div className="text-white font-bold text-sm tracking-wider uppercase flex items-center gap-2">
+              BOOK NOW <span className="text-lg leading-none">→</span>
+            </div>
+          </div>
+          
+          {/* Default Gradient for text readability */}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent opacity-100 group-hover:opacity-0 transition-opacity duration-300" />
+
+          {/* Always visible text */}
+          <div className="absolute bottom-0 left-0 right-0 p-3 opacity-100 group-hover:opacity-0 transition-opacity duration-300">
+            <h3 className="font-display font-bold text-white text-[13px] leading-tight truncate drop-shadow-md">
+              {movie.title}
+            </h3>
+            <div className="flex justify-between items-center mt-1">
+              <span className="text-[10px] uppercase text-gray-300 font-semibold tracking-wider">
+                {movie.genre[0]}
+              </span>
+              {showPrice && movie.showtimes.length > 0 && (
+                <span className="text-[10px] text-white/80 font-semibold">
+                  From ${Math.min(...movie.showtimes.map(s => s.price))}
+                </span>
+              )}
+            </div>
           </div>
         </div>
       </motion.div>

@@ -3,7 +3,7 @@ import { useLocation } from "wouter";
 import { useEffect, useState } from "react";
 import Navbar from "../components/Navbar";
 import { FBOCombo } from "../data/movies";
-import { Minus, Plus, Calendar, CheckCircle2 } from "lucide-react";
+import { Minus, Plus, CheckCircle2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const SNACK_MENU: FBOCombo[] = [
@@ -42,112 +42,123 @@ export default function Checkout() {
   };
 
   return (
-    <div className="min-h-[100dvh] flex flex-col bg-gray-50">
+    <div className="min-h-[100dvh] flex flex-col bg-[#0f0f0f] text-white">
       <Navbar />
 
-      <main className="flex-1 max-w-3xl mx-auto w-full p-4 py-8">
+      <main className="flex-1 max-w-6xl mx-auto w-full p-4 py-8 md:py-12 grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
         
-        <div className="bg-white border border-brand-gray-200 p-6 mb-8">
-          <div className="flex gap-6">
-            <img src={selectedMovie.posterUrl} alt="Poster" className="w-24 object-cover border border-brand-gray-200" />
-            <div>
-              <h2 className="font-display font-bold text-2xl tracking-tighter uppercase mb-2">{selectedMovie.title}</h2>
-              <div className="flex flex-col gap-1 text-xs uppercase tracking-widest text-gray-500">
-                <span>{selectedShowtime.date} · {selectedShowtime.time}</span>
-                <span>{selectedShowtime.hallName} · {selectedShowtime.format}</span>
-                <span className="text-black font-bold mt-2">SEATS: {selectedSeats.join(", ")}</span>
+        <div className="lg:col-span-2 space-y-8">
+          {/* Movie Summary Card */}
+          <div className="bg-[#1a1a2e] rounded-xl border border-white/5 overflow-hidden">
+            <div className="flex flex-col sm:flex-row gap-6 p-6">
+              <img src={selectedMovie.posterUrl} alt="Poster" className="w-32 h-48 object-cover rounded-lg shadow-lg" />
+              <div className="flex flex-col justify-center">
+                <h2 className="font-display font-bold text-3xl tracking-tighter mb-2">{selectedMovie.title}</h2>
+                <div className="flex flex-col gap-2 text-sm text-gray-400">
+                  <div className="flex items-center gap-2">
+                    <span className="bg-[#1e88e5]/20 text-[#42a5f5] px-2 py-0.5 rounded text-xs font-bold uppercase">{selectedShowtime.format}</span>
+                    <span>{selectedShowtime.date} • {selectedShowtime.time}</span>
+                  </div>
+                  <span>{selectedShowtime.hallName}</span>
+                  <div className="mt-2 text-white font-medium">
+                    <span className="text-gray-400 mr-2">Seats:</span> {selectedSeats.join(", ")}
+                  </div>
+                </div>
               </div>
+            </div>
+          </div>
+
+          {/* F&B Section */}
+          <div className="bg-[#1a1a2e] rounded-xl border border-white/5 p-6">
+            <h3 className="text-lg font-bold mb-6 flex items-center gap-2">
+              <div className="w-1 h-5 bg-[#1e88e5] rounded-full"></div>
+              Add Snacks
+            </h3>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              {SNACK_MENU.map(snack => {
+                const inCart = fboCombos.find(c => c.id === snack.id);
+                const qty = inCart ? inCart.quantity : 0;
+                return (
+                  <div key={snack.id} className="bg-[#16213e] rounded-lg border border-white/5 p-4 flex flex-col justify-between">
+                    <div className="mb-4">
+                      <div className="font-bold text-sm tracking-wide text-white">{snack.name}</div>
+                      <div className="text-xs text-gray-400 mt-1 line-clamp-2">{snack.description}</div>
+                      <div className="text-[#ffc107] font-bold text-sm mt-3">${snack.price}</div>
+                    </div>
+                    <div className="flex items-center justify-between border-t border-white/10 pt-4 mt-auto">
+                      <span className="text-xs text-gray-500 font-medium uppercase tracking-wider">Quantity</span>
+                      <div className="flex items-center gap-3">
+                        <button 
+                          disabled={qty === 0}
+                          onClick={() => removeCombo(snack.id)}
+                          className="w-8 h-8 rounded-full flex items-center justify-center bg-white/5 hover:bg-white/10 text-white disabled:opacity-30 transition-colors"
+                        >
+                          <Minus className="w-4 h-4" />
+                        </button>
+                        <span className="font-display font-bold w-4 text-center">{qty}</span>
+                        <button 
+                          onClick={() => addCombo(snack)}
+                          className="w-8 h-8 rounded-full flex items-center justify-center bg-[#1565c0] hover:bg-[#1e88e5] text-white transition-colors shadow-[0_0_10px_rgba(21,101,192,0.4)]"
+                        >
+                          <Plus className="w-4 h-4" />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </div>
 
-        <h3 className="font-display font-bold tracking-tight uppercase text-lg mb-4">ADD SNACKS</h3>
-        <div className="flex flex-col gap-3 mb-10">
-          {SNACK_MENU.map(snack => {
-            const inCart = fboCombos.find(c => c.id === snack.id);
-            const qty = inCart ? inCart.quantity : 0;
-            return (
-              <div key={snack.id} className="bg-white border border-brand-gray-200 p-4 flex justify-between items-center">
-                <div>
-                  <div className="font-bold text-sm uppercase tracking-widest">{snack.name}</div>
-                  <div className="text-[10px] uppercase text-gray-500 mt-1">{snack.description}</div>
-                  <div className="text-brand-orange font-bold text-sm mt-2">${snack.price}</div>
-                </div>
-                <div className="flex items-center gap-4">
-                  <button 
-                    disabled={qty === 0}
-                    onClick={() => removeCombo(snack.id)}
-                    className="w-8 h-8 flex items-center justify-center border border-brand-gray-200 hover:border-black disabled:opacity-30 disabled:cursor-not-allowed"
-                  >
-                    <Minus className="w-4 h-4" />
-                  </button>
-                  <span className="font-display font-bold w-4 text-center">{qty}</span>
-                  <button 
-                    onClick={() => addCombo(snack)}
-                    className="w-8 h-8 flex items-center justify-center bg-black text-white hover:bg-brand-orange transition-colors"
-                  >
-                    <Plus className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        <div className="bg-black text-white p-6 mb-8">
-          <h3 className="font-display font-bold tracking-tight uppercase mb-6 text-gray-400">ORDER SUMMARY</h3>
-          
-          <div className="flex flex-col gap-4 text-sm font-semibold uppercase tracking-widest mb-6 border-b border-gray-800 pb-6">
-            <div className="flex justify-between">
-              <span>{selectedSeats.length}X TICKET</span>
-              <span>${ticketsPrice.toFixed(2)}</span>
-            </div>
-            {snacksPrice > 0 && (
+        {/* Payment & Summary */}
+        <div className="space-y-6">
+          <div className="bg-[#1a1a2e] rounded-xl border border-white/5 p-6">
+            <h3 className="text-lg font-bold mb-6 flex items-center gap-2">
+              <div className="w-1 h-5 bg-[#1e88e5] rounded-full"></div>
+              Order Summary
+            </h3>
+            
+            <div className="flex flex-col gap-4 text-sm text-gray-300 mb-6">
               <div className="flex justify-between">
-                <span>F&B</span>
-                <span>${snacksPrice.toFixed(2)}</span>
+                <span>Tickets ({selectedSeats.length})</span>
+                <span className="text-white">${ticketsPrice.toFixed(2)}</span>
               </div>
-            )}
-            <div className="flex justify-between text-gray-500">
-              <span>FEE</span>
-              <span>${fee.toFixed(2)}</span>
+              {snacksPrice > 0 && (
+                <div className="flex justify-between">
+                  <span>Food & Beverage</span>
+                  <span className="text-white">${snacksPrice.toFixed(2)}</span>
+                </div>
+              )}
+              <div className="flex justify-between">
+                <span>Convenience Fee</span>
+                <span className="text-white">${fee.toFixed(2)}</span>
+              </div>
             </div>
-          </div>
 
-          <div className="flex justify-between text-xl font-display font-bold text-brand-orange">
-            <span>TOTAL</span>
-            <span>${total.toFixed(2)}</span>
+            <div className="flex justify-between items-end border-t border-white/10 pt-4 mb-8">
+              <span className="text-gray-400 font-medium">Total Amount</span>
+              <span className="text-3xl font-display font-bold text-[#ffc107]">${total.toFixed(2)}</span>
+            </div>
+
+            <form onSubmit={handleConfirm} className="flex flex-col gap-4">
+              <div>
+                <input required type="text" placeholder="Card Number" className="w-full bg-[#16213e] border border-white/10 rounded-md p-3.5 text-sm text-white focus:outline-none focus:border-[#1e88e5] placeholder-gray-500" />
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <input required type="text" placeholder="MM/YY" className="w-full bg-[#16213e] border border-white/10 rounded-md p-3.5 text-sm text-white focus:outline-none focus:border-[#1e88e5] placeholder-gray-500" />
+                <input required type="password" placeholder="CVV" maxLength={4} className="w-full bg-[#16213e] border border-white/10 rounded-md p-3.5 text-sm text-white focus:outline-none focus:border-[#1e88e5] placeholder-gray-500" />
+              </div>
+
+              <button 
+                type="submit"
+                className="w-full btn-hs-primary justify-center py-4 mt-4 text-base tracking-wider"
+              >
+                PAY ${total.toFixed(2)}
+              </button>
+            </form>
           </div>
         </div>
-
-        <h3 className="font-display font-bold tracking-tight uppercase text-lg mb-4">PAYMENT DETAILS</h3>
-        <form onSubmit={handleConfirm} className="bg-white border border-brand-gray-200 p-6 flex flex-col gap-4 mb-24">
-          <div>
-            <label className="block text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-2">CARD NUMBER</label>
-            <input required type="text" placeholder="**** **** **** 4242" className="w-full border border-brand-gray-200 p-3 text-sm focus:outline-none focus:border-black" />
-          </div>
-          <div>
-            <label className="block text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-2">NAME ON CARD</label>
-            <input required type="text" placeholder="JOHN DOE" className="w-full border border-brand-gray-200 p-3 text-sm uppercase focus:outline-none focus:border-black" />
-          </div>
-          <div className="grid grid-cols-2 gap-4">
-            <div>
-              <label className="block text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-2">EXPIRY</label>
-              <input required type="text" placeholder="MM/YY" className="w-full border border-brand-gray-200 p-3 text-sm focus:outline-none focus:border-black" />
-            </div>
-            <div>
-              <label className="block text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-2">CVV</label>
-              <input required type="password" placeholder="***" maxLength={4} className="w-full border border-brand-gray-200 p-3 text-sm focus:outline-none focus:border-black" />
-            </div>
-          </div>
-
-          <button 
-            type="submit"
-            className="w-full bg-brand-orange text-white font-display font-bold uppercase tracking-widest py-4 mt-4 hover:bg-orange-600 transition-colors"
-          >
-            CONFIRM BOOKING →
-          </button>
-        </form>
 
       </main>
 
@@ -157,25 +168,38 @@ export default function Checkout() {
           <motion.div 
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            className="fixed inset-0 z-50 bg-black/90 flex flex-col items-center justify-center p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-50 bg-[#0f0f0f]/95 flex flex-col items-center justify-center p-4 backdrop-blur-md"
           >
             <motion.div 
-              initial={{ scale: 0.9, y: 20 }}
-              animate={{ scale: 1, y: 0 }}
-              className="bg-white p-8 md:p-12 w-full max-w-md flex flex-col items-center text-center border-t-4 border-brand-orange"
+              initial={{ scale: 0.9, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ type: "spring", damping: 25, stiffness: 300 }}
+              className="bg-[#1a1a2e] rounded-2xl border border-white/10 p-8 md:p-12 w-full max-w-md flex flex-col items-center text-center shadow-2xl relative overflow-hidden"
             >
-              <CheckCircle2 className="w-16 h-16 text-brand-orange mb-6" />
-              <h2 className="font-display font-bold text-3xl uppercase tracking-tighter mb-2">BOOKING CONFIRMED</h2>
-              <p className="text-sm font-semibold uppercase tracking-widest text-gray-500 mb-8">BOOKING REF: #CB-8492X</p>
+              <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#1565c0] to-[#1e88e5]" />
               
-              <button onClick={handleDone} className="w-full border border-brand-gray-200 py-4 font-bold text-sm uppercase tracking-widest mb-4 hover:border-black transition-colors flex items-center justify-center gap-2">
-                <Calendar className="w-4 h-4" />
-                ADD TO CALENDAR
-              </button>
+              <motion.div
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{ delay: 0.2, type: "spring", damping: 15 }}
+              >
+                <div className="w-20 h-20 rounded-full bg-[#1565c0]/20 flex items-center justify-center mb-6 relative">
+                  <div className="absolute inset-0 rounded-full border-2 border-[#1e88e5] animate-ping opacity-20"></div>
+                  <CheckCircle2 className="w-10 h-10 text-[#42a5f5]" />
+                </div>
+              </motion.div>
+
+              <h2 className="font-display font-bold text-2xl tracking-tighter mb-2 text-white">Booking Confirmed</h2>
+              <p className="text-sm font-medium text-[#42a5f5] mb-8 uppercase tracking-widest bg-[#1565c0]/10 px-4 py-1.5 rounded-full">Ref: #CB-8492X</p>
               
-              <button onClick={handleDone} className="w-full bg-black text-white py-4 font-bold text-sm uppercase tracking-widest hover:bg-brand-orange transition-colors">
-                VIEW TICKETS
-              </button>
+              <div className="w-full space-y-3">
+                <button onClick={handleDone} className="w-full btn-hs-primary justify-center py-3.5">
+                  VIEW TICKETS
+                </button>
+                <button onClick={handleDone} className="w-full py-3.5 rounded-md border border-white/20 text-white font-semibold hover:bg-white/5 transition-colors text-sm">
+                  GO HOME
+                </button>
+              </div>
             </motion.div>
           </motion.div>
         )}

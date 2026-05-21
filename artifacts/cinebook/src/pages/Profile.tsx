@@ -9,108 +9,140 @@ export default function Profile() {
   const pastMovie = movies[1];
 
   return (
-    <div className="min-h-[100dvh] flex flex-col bg-gray-50">
+    <div className="min-h-[100dvh] flex flex-col bg-[#0f0f0f] text-white">
       <Navbar />
 
-      <main className="flex-1 max-w-4xl mx-auto w-full p-4 py-8 md:py-12">
+      <main className="flex-1 max-w-5xl mx-auto w-full p-4 py-8 md:py-12">
         
         {/* Profile Header */}
-        <div className="bg-white border border-brand-gray-200 p-8 flex flex-col md:flex-row items-center gap-8 mb-12">
-          <div className="w-24 h-24 rounded-full overflow-hidden bg-gray-200 border-2 border-white shadow-[0_0_0_1px_rgba(0,0,0,0.1)]">
-            <img src="https://picsum.photos/seed/user1/200/200" alt="Avatar" className="w-full h-full object-cover" />
-          </div>
-          <div className="text-center md:text-left">
-            <h1 className="font-display font-bold text-3xl uppercase tracking-tighter">ALEXANDER WRIGHT</h1>
-            <div className="text-xs font-bold uppercase tracking-widest text-gray-500 mt-2 mb-4">
-              MEMBER SINCE 2024
+        <div className="bg-[#1a1a2e] rounded-xl border border-white/5 p-8 flex flex-col md:flex-row items-center md:items-start gap-8 mb-10 relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-[#1565c0] rounded-full blur-[100px] opacity-20 -mr-20 -mt-20 pointer-events-none"></div>
+          
+          <div className="w-24 h-24 rounded-full overflow-hidden bg-gradient-to-tr from-[#1565c0] to-[#1e88e5] p-1 flex-shrink-0">
+            <div className="w-full h-full rounded-full bg-[#16213e] flex items-center justify-center text-3xl font-display font-bold text-white">
+              AW
             </div>
-            <div className="inline-block bg-black text-brand-orange px-3 py-1 text-[10px] font-bold tracking-widest uppercase">
-              GOLD TIER
+          </div>
+          
+          <div className="text-center md:text-left flex-1 z-10">
+            <h1 className="font-display font-bold text-3xl tracking-tight mb-2">Alexander Wright</h1>
+            <div className="flex flex-wrap items-center justify-center md:justify-start gap-3 mb-6">
+              <span className="bg-[#1565c0] text-white text-[10px] font-bold tracking-widest uppercase px-3 py-1 rounded-full">
+                PREMIUM MEMBER
+              </span>
+              <span className="text-sm text-gray-400">Member since 2024</span>
+            </div>
+            
+            <div className="flex gap-8 justify-center md:justify-start text-sm">
+              <div>
+                <div className="font-bold text-xl text-white">12</div>
+                <div className="text-gray-500 uppercase tracking-wider text-[10px]">Movies Booked</div>
+              </div>
+              <div>
+                <div className="font-bold text-xl text-white">4</div>
+                <div className="text-gray-500 uppercase tracking-wider text-[10px]">Reviews</div>
+              </div>
+              <div>
+                <div className="font-bold text-xl text-[#ffc107]">850</div>
+                <div className="text-gray-500 uppercase tracking-wider text-[10px]">Points</div>
+              </div>
             </div>
           </div>
         </div>
 
+        {/* Tab Bar */}
+        <div className="flex gap-8 border-b border-white/10 mb-8">
+          <button className="text-[#1e88e5] font-semibold text-sm tracking-wider uppercase border-b-2 border-[#1e88e5] pb-3">Upcoming</button>
+          <button className="text-gray-400 hover:text-white transition-colors font-semibold text-sm tracking-wider uppercase border-b-2 border-transparent pb-3">History</button>
+          <button className="text-gray-400 hover:text-white transition-colors font-semibold text-sm tracking-wider uppercase border-b-2 border-transparent pb-3">Preferences</button>
+        </div>
+
         <div className="grid md:grid-cols-3 gap-8">
-          
-          <div className="md:col-span-2 flex flex-col gap-8">
-            <section>
-              <h2 className="font-display font-bold text-xl uppercase tracking-tighter mb-4">UPCOMING BOOKINGS</h2>
-              <div className="bg-white border border-brand-gray-200 p-4 md:p-6 flex flex-col md:flex-row gap-6">
-                <img src={movie.posterUrl} alt="Poster" className="w-24 md:w-32 object-cover border border-brand-gray-200 hidden sm:block" />
-                <div className="flex-1 flex flex-col">
-                  <div className="flex justify-between items-start mb-4">
-                    <div>
-                      <h3 className="font-display font-bold text-xl uppercase tracking-tighter">{movie.title}</h3>
-                      <p className="text-[10px] font-bold uppercase tracking-widest text-brand-orange mt-1">TOMORROW · 14:30 · IMAX</p>
-                    </div>
-                    <div className="w-12 h-12 bg-black flex items-center justify-center">
-                      <QrCode className="w-6 h-6 text-white" />
-                    </div>
+          <div className="md:col-span-2 flex flex-col gap-6">
+            <h2 className="font-display font-bold text-xl text-white">Tickets</h2>
+            
+            {/* Upcoming Ticket Card */}
+            <div className="bg-[#1a1a2e] rounded-xl border border-white/5 overflow-hidden flex flex-col sm:flex-row group hover:border-[#1e88e5]/30 transition-colors">
+              <img src={movie.posterUrl} alt="Poster" className="w-full sm:w-40 h-48 sm:h-auto object-cover" />
+              <div className="p-6 flex-1 flex flex-col">
+                <div className="flex justify-between items-start mb-2">
+                  <h3 className="font-display font-bold text-2xl leading-tight text-white">{movie.title}</h3>
+                </div>
+                <p className="text-sm text-[#42a5f5] font-medium mb-4">Tomorrow • 14:30 • IMAX</p>
+                
+                <div className="flex gap-6 mb-6 text-sm text-gray-300">
+                  <div>
+                    <span className="block text-gray-500 text-[10px] uppercase tracking-wider">Screen</span>
+                    <span className="font-semibold">Screen 1</span>
                   </div>
-                  
-                  <div className="text-xs font-bold uppercase tracking-widest text-gray-500 mb-6">
-                    SEATS: F4, F5
+                  <div>
+                    <span className="block text-gray-500 text-[10px] uppercase tracking-wider">Seats</span>
+                    <span className="font-semibold">F4, F5</span>
                   </div>
-                  
-                  <button className="mt-auto self-start flex items-center gap-2 border border-brand-gray-200 px-4 py-2 text-[10px] font-bold uppercase tracking-widest hover:border-black transition-colors">
-                    <Download className="w-3 h-3" /> DOWNLOAD TICKET
+                </div>
+                
+                <div className="mt-auto flex items-center justify-between">
+                  <button className="btn-hs-primary px-6 py-2.5 text-sm">
+                    VIEW TICKET
                   </button>
                 </div>
               </div>
-            </section>
-
-            <section>
-              <h2 className="font-display font-bold text-xl uppercase tracking-tighter mb-4">PAST BOOKINGS</h2>
-              <div className="bg-white border border-brand-gray-200 p-4 md:p-6 flex flex-col md:flex-row gap-6 opacity-70">
-                <img src={pastMovie.posterUrl} alt="Poster" className="w-20 md:w-24 object-cover border border-brand-gray-200 grayscale" />
-                <div className="flex-1 flex flex-col">
-                  <h3 className="font-display font-bold text-lg uppercase tracking-tighter text-gray-500">{pastMovie.title}</h3>
-                  <p className="text-[10px] font-bold uppercase tracking-widest text-gray-400 mt-1 mb-4">MARCH 12, 2026 · STANDARD</p>
-                  
-                  <Link href={`/movies/${pastMovie.id}`} className="mt-auto self-start flex items-center gap-2 text-brand-orange text-[10px] font-bold uppercase tracking-widest hover:text-black transition-colors">
-                    <RotateCcw className="w-3 h-3" /> BOOK AGAIN
-                  </Link>
+              <div className="hidden sm:flex flex-col items-center justify-center p-6 border-l border-white/5 bg-[#16213e]">
+                <div className="w-24 h-24 bg-white rounded-lg p-2 mb-2">
+                  <QrCode className="w-full h-full text-black" />
                 </div>
+                <span className="text-[10px] text-gray-500 uppercase tracking-widest">#CB-8492X</span>
               </div>
-            </section>
+            </div>
+
+            {/* Past Booking Card */}
+            <div className="bg-[#16213e] rounded-xl border border-white/5 p-4 flex gap-4 opacity-70">
+              <img src={pastMovie.posterUrl} alt="Poster" className="w-16 h-24 object-cover rounded-md grayscale" />
+              <div className="flex-1 flex flex-col justify-center">
+                <h3 className="font-bold text-white text-lg">{pastMovie.title}</h3>
+                <p className="text-xs text-gray-400 mt-1">March 12, 2026 • Standard</p>
+                <Link href={`/movies/${pastMovie.id}`} className="text-xs text-[#1e88e5] font-semibold uppercase tracking-wider mt-3 flex items-center gap-1 hover:text-white w-max">
+                  <RotateCcw className="w-3 h-3" /> Book Again
+                </Link>
+              </div>
+            </div>
           </div>
 
           <div>
-            <section className="bg-white border border-brand-gray-200 p-6 sticky top-24">
-              <h2 className="font-display font-bold text-xl uppercase tracking-tighter mb-6">PREFERENCES</h2>
+            <div className="bg-[#1a1a2e] rounded-xl border border-white/5 p-6 sticky top-24">
+              <h2 className="font-display font-bold text-lg text-white mb-6">Quick Settings</h2>
               
-              <div className="mb-6">
-                <label className="block text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-3">FAVORITE GENRES</label>
-                <div className="flex flex-wrap gap-2">
-                  {["SCI-FI", "ACTION", "DRAMA", "THRILLER", "HORROR"].map(g => (
-                    <button key={g} className={`text-[10px] font-bold uppercase tracking-widest px-3 py-1 border ${g === 'SCI-FI' || g === 'THRILLER' ? 'bg-black text-white border-black' : 'bg-white text-gray-500 border-gray-200 hover:border-gray-400'}`}>
-                      {g}
-                    </button>
-                  ))}
+              <div className="space-y-6">
+                <div>
+                  <label className="block text-xs text-gray-500 font-semibold uppercase tracking-wider mb-3">Favorite Genres</label>
+                  <div className="flex flex-wrap gap-2">
+                    {["SCI-FI", "ACTION", "DRAMA", "THRILLER"].map(g => (
+                      <span key={g} className={`text-xs px-3 py-1.5 rounded-full border cursor-pointer transition-colors ${g === 'SCI-FI' || g === 'THRILLER' ? 'bg-[#1565c0] text-white border-transparent' : 'bg-transparent text-gray-400 border-white/20 hover:border-white/50'}`}>
+                        {g}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs text-gray-500 font-semibold uppercase tracking-wider mb-3">Notifications</label>
+                  <div className="space-y-3">
+                    <label className="flex items-center gap-3 cursor-pointer group">
+                      <div className="w-10 h-5 bg-[#1565c0] rounded-full relative transition-colors">
+                        <div className="absolute right-1 top-1 w-3 h-3 bg-white rounded-full transition-transform"></div>
+                      </div>
+                      <span className="text-sm text-gray-300 group-hover:text-white transition-colors">New Releases</span>
+                    </label>
+                    <label className="flex items-center gap-3 cursor-pointer group">
+                      <div className="w-10 h-5 bg-gray-600 rounded-full relative transition-colors">
+                        <div className="absolute left-1 top-1 w-3 h-3 bg-white rounded-full transition-transform"></div>
+                      </div>
+                      <span className="text-sm text-gray-300 group-hover:text-white transition-colors">Promotions</span>
+                    </label>
+                  </div>
                 </div>
               </div>
-
-              <div className="mb-6">
-                <label className="block text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-3">SEAT PREFERENCE</label>
-                <select className="w-full border border-brand-gray-200 p-2 text-xs font-bold uppercase tracking-widest bg-white focus:outline-none focus:border-black">
-                  <option>CENTER</option>
-                  <option>AISLE</option>
-                  <option>BACK ROW</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-3">NOTIFICATIONS</label>
-                <label className="flex items-center gap-3 mb-2 cursor-pointer">
-                  <input type="checkbox" defaultChecked className="accent-brand-orange w-4 h-4 rounded-none border-gray-300" />
-                  <span className="text-xs font-bold uppercase tracking-widest">NEW RELEASES</span>
-                </label>
-                <label className="flex items-center gap-3 cursor-pointer">
-                  <input type="checkbox" defaultChecked className="accent-brand-orange w-4 h-4 rounded-none border-gray-300" />
-                  <span className="text-xs font-bold uppercase tracking-widest">PROMOTIONS</span>
-                </label>
-              </div>
-            </section>
+            </div>
           </div>
 
         </div>
