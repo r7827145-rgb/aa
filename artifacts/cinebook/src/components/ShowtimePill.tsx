@@ -30,7 +30,7 @@ export default function ShowtimePill({ showtime, selected, onClick }: ShowtimePi
       <div className="flex justify-between items-end w-full">
         <span className="text-xl font-display font-bold tracking-tight">{showtime.time}</span>
         <span className={clsx("text-sm font-bold", selected ? "text-white" : "text-[#ffc107]")}>
-          ${showtime.price}
+          ₹{showtime.price}
         </span>
       </div>
       {selected && (
