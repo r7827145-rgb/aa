@@ -257,7 +257,7 @@ export default function Checkout() {
               <div className="flex flex-col items-center mb-5">
                 <div className="text-xs text-gray-400 uppercase tracking-widest mb-3">Show at counter</div>
                 <div className="bg-white p-3 rounded-xl shadow-[0_0_40px_rgba(21,101,192,0.3)]">
-                  <QRCode
+                  <QRCodeSVG
                     value={qrData}
                     size={160}
                     level="M"

@@ -1,6 +1,6 @@
 export const aiReplies: Record<string, string> = {
-  "hello": "Welcome to CineBook. How can I assist you with your cinema experience today?",
-  "hi": "Welcome to CineBook. How can I assist you with your cinema experience today?",
+  "hello": "Welcome to Movi Kova. How can I assist you with your cinema experience today?",
+  "hi": "Welcome to Movi Kova. How can I assist you with your cinema experience today?",
   "action": "If you're looking for adrenaline, I highly recommend 'MISSION: IMPOSSIBLE — The Final Reckoning' or the historical battles of 'IRONCLAD'.",
   "sci-fi": "'DUNE: PART THREE' in IMAX is an absolute must-see. We also have 'ANDROMEDA PROTOCOL' for a darker mystery.",
   "drama": "'SOLSTICE' is receiving incredible reviews. It's a beautiful, quiet film perfect for a contemplative evening.",

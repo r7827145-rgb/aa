@@ -11,7 +11,7 @@ export default function MobileMenu({ open, onOpenChange }: MobileMenuProps) {
     <Sheet open={open} onOpenChange={onOpenChange}>
       <SheetContent side="left" className="bg-[#0f0f0f] text-white border-r-white/10 p-6 flex flex-col w-full sm:max-w-sm">
         <Link href="/" onClick={() => onOpenChange(false)} className="font-display font-bold text-2xl tracking-tighter text-white flex items-center gap-1 mb-12" data-testid="link-mobile-home">
-          CINEBOOK
+          MOVI KOVA
           <div className="w-1.5 h-1.5 rounded-full bg-[#1565c0]"></div>
         </Link>
         

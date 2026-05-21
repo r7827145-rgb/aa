@@ -1,6 +1,6 @@
-# [Project name]
+# Movi Kova
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A mobile-first movie ticket booking web app with a Hotstar-inspired dark UI, glassmorphism design, and full booking flow.
 
 ## Run & Operate
 
@@ -19,26 +19,49 @@ _Replace the heading above with the project's name, and this line with one sente
 - Validation: Zod (`zod/v4`), `drizzle-zod`
 - API codegen: Orval (from OpenAPI spec)
 - Build: esbuild (CJS bundle)
+- Frontend: React + Vite + Tailwind v4, wouter routing, Zustand, framer-motion, shadcn/ui
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/cinebook/` — main React web app (preview path `/`)
+- `artifacts/api-server/` — Express API server (path `/api`, port 8080)
+- `artifacts/cinebook/src/data/movies.ts` — mock movie data + pricing
+- `artifacts/cinebook/src/store/booking.ts` — Zustand booking/seat state
+- `artifacts/cinebook/src/index.css` — global styles, Tailwind, glassmorphism classes
+- `artifacts/cinebook/src/App.tsx` — root routing, Clerk auth, splash screen gate
+- `artifacts/cinebook/src/components/SplashScreen.tsx` — cinematic opening animation
+- `artifacts/cinebook/src/pages/admin/` — admin panel (login + dashboard)
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- All prices in ₹ (Rupees); cash-only payment model
+- Clerk auth for user sign-in (email OTP + Google); protected checkout/profile routes
+- Admin panel uses its own PIN auth (`admin123`) stored in sessionStorage as `mk_admin_auth`
+- Splash screen gates on `sessionStorage.getItem("mk_splash_seen")` — plays once per session
+- QR code on booking confirmation uses `QRCodeSVG` from `qrcode.react` (named import)
+- Glassmorphism CSS classes: `.glass-card`, `.glass-card-dark`, `.glass-navbar`, `.glass-modal`
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+- **Home** — hero banner, Now Showing + Coming Soon movie rows, AI chat assistant
+- **Movie Detail** — cast, showtimes, format picker (IMAX/4DX/Standard)
+- **Seat Picker** — interactive seat map with format-based pricing
+- **Checkout** — F&B add-ons, cash-only payment, booking confirmation with QR code
+- **Profile** — user bookings, account settings (Clerk-authenticated)
+- **Admin Panel** — `/admin` (PIN: admin123): stats, movies, bookings, users, settings tabs
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+- App name: Movi Kova (displayed as "MOVI KOVA" in headers)
+- Dark theme throughout: primary bg `#0f0f0f`, blue accent `#1565c0`/`#1e88e5`
+- Fonts: Space Grotesk (display/headings) + Inter (body)
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- QR import must be `import { QRCodeSVG } from "qrcode.react"` — not the default export
+- Clerk `<Show>` component does not accept function children — must use JSX elements
+- `index.css`: Google Fonts @import must be line 1; `@layer` declaration on line 2; then `@import "tailwindcss"`
+- Admin routes must come BEFORE the wildcard routes in App.tsx Switch
 
 ## Pointers
 

@@ -22,7 +22,7 @@ export default function Navbar() {
         <div className="max-w-7xl mx-auto px-4 h-full flex items-center justify-between">
           <div className="flex items-center gap-10">
             <Link href="/" className="font-display font-bold text-xl tracking-tighter text-white flex items-center gap-1.5" data-testid="link-home">
-              CINEBOOK
+              MOVI KOVA
               <div className="w-1.5 h-1.5 rounded-full bg-[#1565c0]"></div>
             </Link>
 

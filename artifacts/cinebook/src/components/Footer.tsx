@@ -5,7 +5,7 @@ export default function Footer() {
     <footer className="bg-[#080808] text-gray-500 py-12 border-t border-white/5 mt-auto">
       <div className="max-w-7xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="flex items-center gap-1 font-display font-bold text-xl tracking-tighter text-white">
-          CINEBOOK
+          MOVI KOVA
           <div className="w-1 h-1 rounded-full bg-[#1565c0]"></div>
         </div>
         
@@ -16,8 +16,9 @@ export default function Footer() {
           <Link href="/" className="hover:text-white transition-colors">Support</Link>
         </div>
 
-        <div className="text-xs">
-          © 2026 CineBook Inc.
+        <div className="flex flex-col items-center md:items-end gap-2 text-xs">
+          <div>© 2026 Movi Kova</div>
+          <Link href="/admin" className="text-gray-800 hover:text-gray-500 transition-colors">ADMIN</Link>
         </div>
       </div>
     </footer>

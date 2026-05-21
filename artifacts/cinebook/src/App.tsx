@@ -15,6 +15,11 @@ import MovieDetail from "./pages/MovieDetail";
 import SeatPicker from "./pages/SeatPicker";
 import Checkout from "./pages/Checkout";
 import Profile from "./pages/Profile";
+import AdminLogin from "./pages/admin/AdminLogin";
+import AdminDashboard from "./pages/admin/AdminDashboard";
+import SplashScreen from "./components/SplashScreen";
+import { useState } from "react";
+import { Redirect } from "wouter";
 
 const queryClient = new QueryClient();
 
@@ -104,6 +109,13 @@ function SignUpPage() {
   );
 }
 
+function SignInRedirect() {
+  useEffect(() => {
+    window.location.href = `${basePath}/sign-in`;
+  }, []);
+  return null;
+}
+
 function ClerkQueryClientCacheInvalidator() {
   const { addListener } = useClerk();
   const qc = useQueryClient();
@@ -123,10 +135,26 @@ function ClerkQueryClientCacheInvalidator() {
   return null;
 }
 
+function AdminLoginPage() {
+  if (sessionStorage.getItem("mk_admin_auth")) {
+    return <Redirect to="/admin/dashboard" />;
+  }
+  return <AdminLogin />;
+}
+
+function AdminDashboardPage() {
+  if (!sessionStorage.getItem("mk_admin_auth")) {
+    return <Redirect to="/admin" />;
+  }
+  return <AdminDashboard />;
+}
+
 function Router() {
   return (
     <AnimatePresence mode="wait">
       <Switch>
+        <Route path="/admin" component={AdminLoginPage} />
+        <Route path="/admin/dashboard" component={AdminDashboardPage} />
         <Route path="/" component={Home} />
         <Route path="/movies/:id" component={MovieDetail} />
         <Route path="/movies/:id/seats" component={SeatPicker} />
@@ -134,7 +162,7 @@ function Router() {
           {() => (
             <>
               <Show when="signed-in"><Checkout /></Show>
-              <Show when="signed-out">{() => { window.location.href = `${basePath}/sign-in`; return null; }}</Show>
+              <Show when="signed-out"><SignInRedirect /></Show>
             </>
           )}
         </Route>
@@ -142,7 +170,7 @@ function Router() {
           {() => (
             <>
               <Show when="signed-in"><Profile /></Show>
-              <Show when="signed-out">{() => { window.location.href = `${basePath}/sign-in`; return null; }}</Show>
+              <Show when="signed-out"><SignInRedirect /></Show>
             </>
           )}
         </Route>
@@ -156,6 +184,11 @@ function Router() {
 
 function ClerkProviderWithRoutes() {
   const [, setLocation] = useLocation();
+  const [showSplash, setShowSplash] = useState(() => !sessionStorage.getItem("mk_splash_seen"));
+
+  if (showSplash) {
+    return <SplashScreen onDone={() => { sessionStorage.setItem("mk_splash_seen", "1"); setShowSplash(false); }} />;
+  }
 
   return (
     <ClerkProvider
@@ -168,7 +201,7 @@ function ClerkProviderWithRoutes() {
         signIn: {
           start: {
             title: "Welcome back",
-            subtitle: "Sign in to your CineBook account",
+            subtitle: "Sign in to your Movi Kova account",
           },
         },
         signUp: {
