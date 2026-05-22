@@ -7,8 +7,9 @@ import {
   getTheaters, saveTheater, deleteTheater, Theater,
   getBookings, getCustomMovies, saveCustomMovie, deleteCustomMovie, CustomMovie,
   getTotalRevenue, getTheaterRevenue,
+  getMovieRequests, approveMovieRequest, rejectMovieRequest, MovieRequest,
 } from "@/lib/adminData";
-import { Trash2, Plus, Pencil, Building2, X, Check } from "lucide-react";
+import { Trash2, Plus, Pencil, Building2, X, Check, Clock, CheckCircle2, XCircle } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 
 function TheaterForm({ onSave, onClose, initial }: {
@@ -175,12 +176,29 @@ export default function AdminDashboard() {
   const [editTheater, setEditTheater] = useState<Theater | undefined>();
   const [showMovieForm, setShowMovieForm] = useState(false);
   const [editMovie, setEditMovie] = useState<CustomMovie | undefined>();
+  const [movieRequests, setMovieRequests] = useState<MovieRequest[]>([]);
 
   useEffect(() => {
     setTheaters(getTheaters());
     setCustomMovies(getCustomMovies());
     setBookings(getBookings());
+    setMovieRequests(getMovieRequests());
   }, [activeTab]);
+
+  const pendingRequests = movieRequests.filter(r => r.status === "pending");
+
+  const handleApproveRequest = (id: string) => {
+    approveMovieRequest(id);
+    setMovieRequests(getMovieRequests());
+    setCustomMovies(getCustomMovies());
+    toast({ title: "Movie approved", description: "It's now live on the platform." });
+  };
+
+  const handleRejectRequest = (id: string) => {
+    rejectMovieRequest(id);
+    setMovieRequests(getMovieRequests());
+    toast({ title: "Request rejected" });
+  };
 
   const allMovies = [...seedMovies, ...customMovies];
   const totalRevenue = getTotalRevenue() || bookings.reduce((s, b) => s + b.total, 0);
@@ -368,11 +386,58 @@ export default function AdminDashboard() {
         {/* MOVIES */}
         {activeTab === "movies" && (
           <div className="space-y-4">
-            <div className="flex justify-end">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <span className="text-sm text-gray-400">All Movies</span>
+                {pendingRequests.length > 0 && (
+                  <span className="bg-[#ffc107] text-black text-[10px] font-bold px-2 py-0.5 rounded-full">
+                    {pendingRequests.length} pending
+                  </span>
+                )}
+              </div>
               <button onClick={() => setShowMovieForm(true)} className="btn-hs-primary text-sm py-2 px-4">
                 <Plus className="w-4 h-4" /> Add Movie
               </button>
             </div>
+
+            {/* Pending theater requests */}
+            {pendingRequests.length > 0 && (
+              <div className="glass-card rounded-xl border border-[#ffc107]/30 overflow-hidden">
+                <div className="px-5 py-3 bg-[#ffc107]/10 flex items-center gap-2 border-b border-[#ffc107]/20">
+                  <Clock className="w-4 h-4 text-[#ffc107]" />
+                  <span className="text-sm font-bold text-[#ffc107]">Theater Movie Requests — Pending Approval</span>
+                </div>
+                <div className="divide-y divide-white/5">
+                  {pendingRequests.map(r => (
+                    <div key={r.id} className="p-4 flex items-start gap-4">
+                      {r.posterUrl && <img src={r.posterUrl} className="w-10 h-14 object-cover rounded border border-white/10 flex-shrink-0" />}
+                      <div className="flex-1 min-w-0">
+                        <div className="font-medium text-white text-sm">{r.title}</div>
+                        <div className="text-xs text-gray-500 mt-0.5">
+                          Requested by <span className="text-gray-300">{r.theaterName}</span> · {r.submittedAt.slice(0, 10)}
+                        </div>
+                        <div className="flex flex-wrap gap-1 mt-1.5">
+                          {r.genre.map(g => <span key={g} className="text-[10px] px-1.5 py-0.5 bg-white/5 rounded text-gray-400">{g}</span>)}
+                          <span className="text-[10px] px-1.5 py-0.5 bg-white/5 rounded text-gray-400">{r.year} · {r.duration}min</span>
+                          {r.isNowShowing && <span className="text-[10px] px-1.5 py-0.5 bg-blue-500/15 rounded text-blue-400">NOW SHOWING</span>}
+                        </div>
+                        {r.synopsis && <div className="text-xs text-gray-500 mt-1.5 line-clamp-2">{r.synopsis}</div>}
+                      </div>
+                      <div className="flex gap-2 flex-shrink-0">
+                        <button onClick={() => handleApproveRequest(r.id)}
+                          className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-green-500/15 text-green-400 hover:bg-green-500/25 text-xs font-bold border border-green-500/25 transition-colors">
+                          <CheckCircle2 className="w-3.5 h-3.5" /> Approve
+                        </button>
+                        <button onClick={() => handleRejectRequest(r.id)}
+                          className="flex items-center gap-1 px-3 py-1.5 rounded-lg bg-red-500/10 text-red-400 hover:bg-red-500/20 text-xs font-bold border border-red-500/20 transition-colors">
+                          <XCircle className="w-3.5 h-3.5" /> Reject
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
             {customMovies.length > 0 && (
               <div className="glass-card rounded-xl border border-[#f84464]/20 overflow-hidden">
                 <div className="px-4 py-2 bg-[#f84464]/10 text-xs text-[#f84464] font-bold uppercase tracking-wider">Custom Movies (Admin Added)</div>

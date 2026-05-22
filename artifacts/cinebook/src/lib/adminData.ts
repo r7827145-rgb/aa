@@ -39,6 +39,27 @@ export interface CustomMovie {
   isCustom: true;
 }
 
+export interface MovieRequest {
+  id: string;
+  theaterId: string;
+  theaterName: string;
+  title: string;
+  genre: string[];
+  synopsis: string;
+  rating: string;
+  year: number;
+  duration: number;
+  score: number;
+  director: string;
+  posterUrl: string;
+  backdropUrl: string;
+  isNowShowing: boolean;
+  isComingSoon: boolean;
+  status: "pending" | "approved" | "rejected";
+  submittedAt: string;
+  reviewedAt?: string;
+}
+
 export interface AdminSession {
   type: "admin" | "theater";
   theaterId?: string;
@@ -50,6 +71,7 @@ const THEATERS_KEY = "mk_theaters";
 const BOOKINGS_KEY = "mk_bookings";
 const SESSION_KEY = "mk_admin_session";
 const CUSTOM_MOVIES_KEY = "mk_custom_movies";
+const MOVIE_REQUESTS_KEY = "mk_movie_requests";
 
 export const getTheaters = (): Theater[] => {
   try { return JSON.parse(localStorage.getItem(THEATERS_KEY) || "[]"); }
@@ -102,6 +124,45 @@ export const saveCustomMovie = (movie: CustomMovie) => {
 export const deleteCustomMovie = (id: string) => {
   localStorage.setItem(CUSTOM_MOVIES_KEY, JSON.stringify(getCustomMovies().filter(m => m.id !== id)));
 };
+
+export const getMovieRequests = (): MovieRequest[] => {
+  try { return JSON.parse(localStorage.getItem(MOVIE_REQUESTS_KEY) || "[]"); }
+  catch { return []; }
+};
+
+export const submitMovieRequest = (req: Omit<MovieRequest, "id" | "status" | "submittedAt">): MovieRequest => {
+  const requests = getMovieRequests();
+  const newReq: MovieRequest = { ...req, id: `mr_${Date.now()}`, status: "pending", submittedAt: new Date().toISOString() };
+  requests.unshift(newReq);
+  localStorage.setItem(MOVIE_REQUESTS_KEY, JSON.stringify(requests));
+  return newReq;
+};
+
+export const approveMovieRequest = (id: string): void => {
+  const requests = getMovieRequests();
+  const idx = requests.findIndex(r => r.id === id);
+  if (idx < 0) return;
+  requests[idx] = { ...requests[idx], status: "approved", reviewedAt: new Date().toISOString() };
+  localStorage.setItem(MOVIE_REQUESTS_KEY, JSON.stringify(requests));
+  const r = requests[idx];
+  saveCustomMovie({
+    id: `cm_${r.id}`, title: r.title, genre: r.genre, synopsis: r.synopsis,
+    rating: r.rating, year: r.year, duration: r.duration, score: r.score,
+    director: r.director, posterUrl: r.posterUrl, backdropUrl: r.backdropUrl,
+    isNowShowing: r.isNowShowing, isComingSoon: r.isComingSoon, isCustom: true,
+  });
+};
+
+export const rejectMovieRequest = (id: string): void => {
+  const requests = getMovieRequests();
+  const idx = requests.findIndex(r => r.id === id);
+  if (idx < 0) return;
+  requests[idx] = { ...requests[idx], status: "rejected", reviewedAt: new Date().toISOString() };
+  localStorage.setItem(MOVIE_REQUESTS_KEY, JSON.stringify(requests));
+};
+
+export const getPendingRequestCount = (): number =>
+  getMovieRequests().filter(r => r.status === "pending").length;
 
 export const getSession = (): AdminSession | null => {
   try { return JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null"); }
