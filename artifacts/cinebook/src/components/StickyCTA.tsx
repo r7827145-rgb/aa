@@ -24,7 +24,7 @@ export default function StickyCTA({ show, text, onClick, disabled = false }: Sti
           <button
             onClick={onClick}
             disabled={disabled}
-            className="w-full bg-gradient-to-r from-[#1565c0] to-[#1e88e5] text-white font-display font-bold uppercase tracking-widest py-5 flex items-center justify-center hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_-4px_20px_rgba(21,101,192,0.3)]"
+            className="w-full bg-gradient-to-r from-[#c62828] to-[#f84464] text-white font-display font-bold uppercase tracking-widest py-5 flex items-center justify-center hover:opacity-90 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed shadow-[0_-4px_20px_rgba(248,68,100,0.3)]"
             data-testid="button-sticky-cta"
           >
             {text}

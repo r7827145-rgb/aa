@@ -69,7 +69,7 @@ export default function SeatMap({ selectedSeats, onToggle, rows = 8, cols = 12, 
           <span>Available</span>
         </div>
         <div className="flex items-center gap-2">
-          <div className="w-4 h-4 rounded bg-[#1565c0] shadow-[0_0_10px_rgba(21,101,192,0.6)]"></div>
+          <div className="w-4 h-4 rounded bg-[#c62828] shadow-[0_0_10px_rgba(248,68,100,0.6)]"></div>
           <span>Selected</span>
         </div>
         <div className="flex items-center gap-2">
@@ -90,8 +90,8 @@ function Seat({ id, isBooked, isSelected, onToggle }: { id: string, isBooked: bo
       className={clsx(
         "w-8 h-8 md:w-10 md:h-10 rounded-t-lg rounded-b-sm flex items-center justify-center transition-colors relative overflow-hidden",
         isBooked && "bg-[#1a1a1a] border border-[#2a2a2a] cursor-not-allowed",
-        isSelected && "bg-[#1565c0] border border-[#1e88e5] shadow-[0_0_15px_rgba(21,101,192,0.5)]",
-        !isBooked && !isSelected && "bg-[#252542] border border-gray-600 hover:border-[#1e88e5] hover:bg-[#2a2a4a]"
+        isSelected && "bg-[#c62828] border border-[#f84464] shadow-[0_0_15px_rgba(248,68,100,0.5)]",
+        !isBooked && !isSelected && "bg-[#252542] border border-gray-600 hover:border-[#f84464] hover:bg-[#2a2a4a]"
       )}
       data-testid={`button-seat-${id}`}
     >
