@@ -36,7 +36,9 @@ A mobile-first movie ticket booking web app with a Hotstar-inspired dark UI, gla
 
 - All prices in ₹ (Rupees); cash-only payment model
 - Clerk auth for user sign-in (email OTP + Google); protected checkout/profile routes
-- Admin panel uses its own PIN auth (`admin123`) stored in sessionStorage as `mk_admin_auth`
+- Admin panel uses username+password auth; session stored as `mk_admin_session` JSON in sessionStorage
+- Admin credentials: username=`admin`, password=`786786`; theater owners use their own credentials
+- Secret keyboard shortcut: type `786786` anywhere (not in a text field) to open `/admin`
 - Splash screen gates on `sessionStorage.getItem("mk_splash_seen")` — plays once per session
 - QR code on booking confirmation uses `QRCodeSVG` from `qrcode.react` (named import)
 - Glassmorphism CSS classes: `.glass-card`, `.glass-card-dark`, `.glass-navbar`, `.glass-modal`
@@ -48,7 +50,8 @@ A mobile-first movie ticket booking web app with a Hotstar-inspired dark UI, gla
 - **Seat Picker** — interactive seat map with format-based pricing
 - **Checkout** — F&B add-ons, cash-only payment, booking confirmation with QR code
 - **Profile** — user bookings, account settings (Clerk-authenticated)
-- **Admin Panel** — `/admin` (PIN: admin123): stats, movies, bookings, users, settings tabs
+- **Admin Panel** — `/admin` (username: admin / password: 786786): Dashboard, Financial (revenue/theater), Movies (add/edit/delete), Theaters (create with credentials+permissions), Bookings, Users, Settings
+- **Theater Panel** — same `/admin` login with theater credentials: Dashboard, Revenue, My Movies, Bookings, QR Scanner
 
 ## User preferences
 

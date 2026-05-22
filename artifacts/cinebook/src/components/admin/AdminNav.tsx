@@ -1,5 +1,6 @@
-import { LayoutDashboard, Film, Ticket, Users, Settings, LogOut } from "lucide-react";
-import { Link, useLocation } from "wouter";
+import { LayoutDashboard, Film, Ticket, Users, Settings, LogOut, Building2, TrendingUp, ScanLine } from "lucide-react";
+import { Link } from "wouter";
+import { clearSession, getSession } from "@/lib/adminData";
 
 interface AdminNavProps {
   activeTab: string;
@@ -7,56 +8,79 @@ interface AdminNavProps {
 }
 
 export default function AdminNav({ activeTab, onTabChange }: AdminNavProps) {
-  const [, setLocation] = useLocation();
+  const session = getSession();
+  const isTheater = session?.type === "theater";
 
-  const handleExit = () => {
-    sessionStorage.removeItem("mk_admin_auth");
-    setLocation("/");
-  };
-
-  const navItems = [
+  const adminTabs = [
     { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
+    { id: "financial", label: "Financial", icon: TrendingUp },
     { id: "movies", label: "Movies", icon: Film },
+    { id: "theaters", label: "Theaters", icon: Building2 },
     { id: "bookings", label: "Bookings", icon: Ticket },
     { id: "users", label: "Users", icon: Users },
     { id: "settings", label: "Settings", icon: Settings },
   ];
 
+  const theaterTabs = [
+    { id: "dashboard", label: "Dashboard", icon: LayoutDashboard },
+    { id: "revenue", label: "Revenue", icon: TrendingUp },
+    { id: "movies", label: "My Movies", icon: Film },
+    { id: "bookings", label: "Bookings", icon: Ticket },
+    { id: "scanner", label: "QR Scanner", icon: ScanLine },
+  ];
+
+  const tabs = isTheater ? theaterTabs : adminTabs;
+
+  const handleExit = () => {
+    clearSession();
+    window.location.href = "/";
+  };
+
   return (
-    <div className="w-full md:w-64 bg-[#0f0f1a] border-r border-white/5 flex flex-col h-auto md:h-screen sticky top-0">
-      <div className="p-6 flex items-center justify-between md:justify-start gap-4">
-        <Link href="/" className="font-display font-bold text-xl tracking-tighter text-white flex items-center gap-1.5" data-testid="link-home">
-          MOVI KOVA
+    <div className="w-full md:w-60 bg-[#0f0f1a] border-r border-white/5 flex flex-col md:h-screen md:sticky md:top-0">
+      <div className="p-5 border-b border-white/5">
+        <Link href="/" className="font-display font-bold text-lg tracking-tighter text-white flex items-center gap-1.5">
+          MOVI KOVA <div className="w-1.5 h-1.5 rounded-full bg-[#f84464]" />
         </Link>
-        <span className="text-[10px] bg-[#1e88e5]/20 text-[#42a5f5] px-2 py-0.5 rounded-sm font-bold tracking-wider border border-[#1e88e5]/30">ADMIN</span>
+        <div className="mt-2 flex items-center gap-2">
+          <span className={`text-[10px] px-2 py-0.5 rounded font-bold tracking-wider border ${
+            isTheater
+              ? "bg-[#ffc107]/15 text-[#ffc107] border-[#ffc107]/30"
+              : "bg-[#f84464]/15 text-[#f84464] border-[#f84464]/30"
+          }`}>
+            {isTheater ? "THEATER" : "ADMIN"}
+          </span>
+          {isTheater && session?.theaterName && (
+            <span className="text-xs text-gray-400 truncate">{session.theaterName}</span>
+          )}
+        </div>
       </div>
 
-      <nav className="flex-1 flex md:flex-col gap-1 px-4 overflow-x-auto md:overflow-visible pb-4 md:pb-0">
-        {navItems.map((item) => (
+      <nav className="flex-1 flex md:flex-col gap-1 p-3 overflow-x-auto md:overflow-visible">
+        {tabs.map((item) => (
           <button
             key={item.id}
             onClick={() => onTabChange(item.id)}
-            className={`flex items-center gap-3 px-4 py-3 rounded-lg text-sm font-medium transition-colors whitespace-nowrap md:whitespace-normal
-              ${activeTab === item.id 
-                ? "bg-[#1565c0]/20 text-[#42a5f5] border border-[#1565c0]/30" 
+            className={`flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors whitespace-nowrap md:whitespace-normal w-full text-left
+              ${activeTab === item.id
+                ? "bg-[#f84464]/15 text-[#f84464] border border-[#f84464]/25"
                 : "text-[#9e9e9e] hover:text-white hover:bg-white/5 border border-transparent"
               }`}
             data-testid={`admin-nav-${item.id}`}
           >
-            <item.icon className="w-4 h-4" />
+            <item.icon className="w-4 h-4 flex-shrink-0" />
             {item.label}
           </button>
         ))}
       </nav>
 
-      <div className="p-4 mt-auto hidden md:block">
+      <div className="p-3 border-t border-white/5 hidden md:block">
         <button
           onClick={handleExit}
-          className="flex items-center gap-3 w-full px-4 py-3 rounded-lg text-sm font-medium text-[#9e9e9e] hover:text-[#e53935] hover:bg-[#e53935]/10 transition-colors"
+          className="flex items-center gap-3 w-full px-3 py-2.5 rounded-lg text-sm font-medium text-[#9e9e9e] hover:text-red-400 hover:bg-red-400/10 transition-colors"
           data-testid="button-exit-admin"
         >
-          <LogOut className="w-4 h-4" />
-          Exit Admin
+          <LogOut className="w-4 h-4" /> Exit Panel
         </button>
       </div>
     </div>

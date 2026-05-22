@@ -6,6 +6,7 @@ import { FBOCombo } from "../data/movies";
 import { Minus, Plus, CheckCircle2, Banknote, MapPin, Clock, Ticket } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { QRCodeSVG } from "qrcode.react";
+import { saveBooking } from "../lib/adminData";
 
 const SNACK_MENU: FBOCombo[] = [
   { id: "c1", name: "CLASSIC", description: "Regular Popcorn + Regular Drink", price: 180, quantity: 0 },
@@ -48,6 +49,19 @@ export default function Checkout() {
   });
 
   const handleConfirm = () => {
+    saveBooking({
+      ref: bookingRef,
+      movie: selectedMovie!.title,
+      movieId: selectedMovie!.id,
+      showtime: `${selectedShowtime!.date} ${selectedShowtime!.time}`,
+      format: selectedShowtime!.format,
+      hall: selectedShowtime!.hallName,
+      seats: selectedSeats,
+      total,
+      theaterId: "default",
+      timestamp: new Date().toISOString(),
+      status: "CONFIRMED",
+    });
     setIsSuccess(true);
   };
 

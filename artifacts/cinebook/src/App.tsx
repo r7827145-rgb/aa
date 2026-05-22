@@ -17,9 +17,11 @@ import Checkout from "./pages/Checkout";
 import Profile from "./pages/Profile";
 import AdminLogin from "./pages/admin/AdminLogin";
 import AdminDashboard from "./pages/admin/AdminDashboard";
+import TheaterDashboard from "./pages/admin/TheaterDashboard";
 import SplashScreen from "./components/SplashScreen";
 import { useState } from "react";
 import { Redirect } from "wouter";
+import { getSession } from "./lib/adminData";
 
 const queryClient = new QueryClient();
 
@@ -136,17 +138,24 @@ function ClerkQueryClientCacheInvalidator() {
 }
 
 function AdminLoginPage() {
-  if (sessionStorage.getItem("mk_admin_auth")) {
-    return <Redirect to="/admin/dashboard" />;
-  }
+  const session = getSession();
+  if (session?.type === "theater") return <Redirect to="/admin/theater" />;
+  if (session?.type === "admin") return <Redirect to="/admin/dashboard" />;
   return <AdminLogin />;
 }
 
 function AdminDashboardPage() {
-  if (!sessionStorage.getItem("mk_admin_auth")) {
-    return <Redirect to="/admin" />;
-  }
+  const session = getSession();
+  if (!session) return <Redirect to="/admin" />;
+  if (session.type === "theater") return <Redirect to="/admin/theater" />;
   return <AdminDashboard />;
+}
+
+function AdminTheaterPage() {
+  const session = getSession();
+  if (!session) return <Redirect to="/admin" />;
+  if (session.type === "admin") return <Redirect to="/admin/dashboard" />;
+  return <TheaterDashboard />;
 }
 
 function Router() {
@@ -155,6 +164,7 @@ function Router() {
       <Switch>
         <Route path="/admin" component={AdminLoginPage} />
         <Route path="/admin/dashboard" component={AdminDashboardPage} />
+        <Route path="/admin/theater" component={AdminTheaterPage} />
         <Route path="/" component={Home} />
         <Route path="/movies/:id" component={MovieDetail} />
         <Route path="/movies/:id/seats" component={SeatPicker} />
@@ -222,10 +232,34 @@ function ClerkProviderWithRoutes() {
   );
 }
 
+function KeyboardShortcut() {
+  useEffect(() => {
+    let buffer = "";
+    let timer: ReturnType<typeof setTimeout>;
+    const handler = (e: KeyboardEvent) => {
+      const tag = (document.activeElement as HTMLElement)?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || (document.activeElement as HTMLElement)?.isContentEditable) return;
+      if (!/^\d$/.test(e.key)) { buffer = ""; return; }
+      buffer += e.key;
+      if (buffer.length > 6) buffer = buffer.slice(-6);
+      clearTimeout(timer);
+      timer = setTimeout(() => { buffer = ""; }, 3000);
+      if (buffer === "786786") {
+        buffer = "";
+        window.location.href = `${basePath}/admin`;
+      }
+    };
+    document.addEventListener("keydown", handler);
+    return () => { document.removeEventListener("keydown", handler); clearTimeout(timer); };
+  }, []);
+  return null;
+}
+
 function App() {
   return (
     <TooltipProvider>
       <WouterRouter base={basePath}>
+        <KeyboardShortcut />
         <ClerkProviderWithRoutes />
       </WouterRouter>
       <Toaster />
