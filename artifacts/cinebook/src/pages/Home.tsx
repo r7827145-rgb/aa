@@ -28,18 +28,60 @@ export default function Home() {
 
       <main className="flex-1 pb-16 pt-16">
         {/* Featured Banner */}
-        <div className="relative w-full h-[260px] md:h-[380px] overflow-hidden bg-[#0f0f0f]">
-          <img src={featured.backdropUrl} className="w-full h-full object-cover object-top opacity-70" alt={featured.title} />
-          <div className="absolute inset-0" style={{ background: "linear-gradient(to right, #0f0f0f 40%, transparent 100%), linear-gradient(to top, #0f0f0f 0%, transparent 60%)" }} />
-          <div className="absolute bottom-0 left-0 p-6 md:p-10 z-10">
-            <div className="flex items-center gap-2 mb-2">
+        <div className="relative w-full h-[260px] md:h-[400px] overflow-hidden bg-[#0f0f0f]">
+          <motion.img
+            src={featured.backdropUrl}
+            className="w-full h-full object-cover object-top"
+            alt={featured.title}
+            initial={{ scale: 1.08, opacity: 0 }}
+            animate={{ scale: 1, opacity: 0.72 }}
+            transition={{ duration: 1.4, ease: "easeOut" }}
+          />
+          <div className="absolute inset-0" style={{ background: "linear-gradient(to right, #0f0f0f 38%, transparent 100%), linear-gradient(to top, #0f0f0f 0%, transparent 65%)" }} />
+
+          {/* Animated content */}
+          <motion.div
+            className="absolute bottom-0 left-0 p-6 md:p-10 z-10"
+            initial="hidden"
+            animate="visible"
+            variants={{ visible: { transition: { staggerChildren: 0.13, delayChildren: 0.35 } } }}
+          >
+            {/* Badges */}
+            <motion.div
+              className="flex items-center gap-2 mb-3 flex-wrap"
+              variants={{ hidden: { opacity: 0, y: 14 }, visible: { opacity: 1, y: 0, transition: { duration: 0.45 } } }}
+            >
               <span className="bms-rating">★ {(featured.score/10).toFixed(1)}</span>
               <span className="bms-chip">{featured.rating}</span>
               {featured.genre.map(g => <span key={g} className="bms-chip">{g}</span>)}
+            </motion.div>
+
+            {/* Title — each word animates in */}
+            <div className="flex flex-wrap gap-x-3 mb-5">
+              {featured.title.split(" ").map((word, i) => (
+                <motion.span
+                  key={i}
+                  className="text-white font-display font-bold text-3xl md:text-5xl tracking-tight leading-tight"
+                  variants={{ hidden: { opacity: 0, y: 22 }, visible: { opacity: 1, y: 0, transition: { duration: 0.42, delay: i * 0.07 } } }}
+                >
+                  {word}
+                </motion.span>
+              ))}
             </div>
-            <h1 className="text-white font-display font-bold text-3xl md:text-5xl tracking-tight mb-4 max-w-2xl">{featured.title}</h1>
-            <Link href={`/movies/${featured.id}`} className="btn-hs-primary px-6 py-2.5 text-sm" data-testid="link-hero-book">Book Now</Link>
-          </div>
+
+            {/* CTA button */}
+            <motion.div
+              variants={{ hidden: { opacity: 0, y: 14 }, visible: { opacity: 1, y: 0, transition: { duration: 0.4 } } }}
+            >
+              <Link
+                href={`/movies/${featured.id}`}
+                className="btn-hs-primary px-7 py-2.5 text-sm"
+                data-testid="link-hero-book"
+              >
+                Book Now
+              </Link>
+            </motion.div>
+          </motion.div>
         </div>
 
         {/* Category filter tabs */}
